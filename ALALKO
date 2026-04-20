@@ -1,0 +1,363 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://effortless-caramel-10b793.netlify.app/
+Subject: ALALKO
+Date: Sat, 18 Apr 2026 21:03:16 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--sfpeUWZV29oVAqZQuAg9ErWXHW3qBqHt9A1EeUJZ6B----"
+
+
+------MultipartBoundary--sfpeUWZV29oVAqZQuAg9ErWXHW3qBqHt9A1EeUJZ6B----
+Content-Type: text/html
+Content-ID: <frame-52A7C23417209CC8D9A7DE3FDAA67BDD@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://effortless-caramel-10b793.netlify.app/
+
+<!DOCTYPE html><html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-aed0db34-2396-4232-8c68-6d8de73c94ee@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALALKO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+  <div>
+    <div class="logo">ALALKO</div>
+    <div class="logo-sub">Assistant Académique IA</div>
+  </div>
+  <div class="header-right">✦ Résumé IA<br>✦ Audio instantané</div>
+</header>
+
+<section class="hero">
+  <div class="badge">✦ Votre assistant académique intelligent</div>
+  <h1>Transforme tes cours<br><span class="grad">en savoir audible.</span></h1>
+  <p class="hero-sub">Colle ton cours, ALALKO le résume et génère un audio que tu écoutes partout.</p>
+</section>
+
+<div class="app-wrap">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active">📝 Coller du texte</button>
+      <button class="tab">📄 Importer un fichier</button>
+    </div>
+
+    <!-- TEXTE -->
+    <div class="panel active" id="panel-text">
+      <label class="lbl">Contenu du cours</label>
+      <textarea id="courseText" placeholder="Colle ici le texte de ton cours, tes notes de cours…"></textarea>
+      <div class="row">
+        <div class="field"><label class="lbl">Niveau de résumé</label>
+          <select id="level">
+            <option value="concis">Très concis (points clés)</option>
+            <option value="equilibre" selected="">Équilibré (standard)</option>
+            <option value="detaille">Détaillé (tout couvrir)</option>
+          </select></div>
+        <div class="field"><label class="lbl">Langue de l'audio</label>
+          <select id="lang">
+            <option value="fr-FR" selected="">Français</option>
+            <option value="en-US">English</option>
+            <option value="ar">العربية</option>
+            <option value="es-ES">Español</option>
+          </select></div>
+        <div class="field"><label class="lbl">Vitesse de lecture</label>
+          <select id="speed">
+            <option value="0.8">Lente ×0.8</option>
+            <option value="1" selected="">Normale ×1</option>
+            <option value="1.25">Rapide ×1.25</option>
+            <option value="1.5">Très rapide ×1.5</option>
+          </select></div>
+      </div>
+      <button class="btn" id="btn1">
+        <div class="spinner" id="sp1"></div>
+        <span id="btn1txt">✦ Générer le résumé et l'audio</span>
+      </button>
+      <div class="error" id="err1"></div>
+      <div class="res-box" id="resBox1">
+        <div class="res-header">
+          <span class="res-tag">◈ Résumé généré</span>
+          <button class="copy-btn">Copier</button>
+        </div>
+        <div class="res-text" id="resTxt1"></div>
+      </div>
+      <div class="audio-sec" id="audioSec1">
+        <div class="audio-lbl">🎧 Lecture audio</div>
+        <div class="audio-player">
+          <button class="play-btn" id="playBtn1">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1.5l10 6.5-10 6.5V1.5z" fill="white"></path></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-name">Résumé – ALALKO</div>
+            <div class="track"><div class="fill" id="fill1"></div></div>
+            <div class="audio-time" id="time1">0:00 / 0:00</div>
+          </div>
+          <button class="dl-btn">⬇ Télécharger</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHIER -->
+    <div class="panel" id="panel-file">
+      <label class="lbl">Importe ton support de cours</label>
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-icon">📂</div>
+        <div class="upload-hint"><strong style="color:#aaa">Clique pour choisir un fichier</strong><br>ou glisse-dépose ici<br><span style="font-size:0.72rem;opacity:0.5">TXT · DOC (PDF : copie-colle le texte dans l'onglet Texte)</span></div>
+        <input type="file" id="fileIn" style="display:none" accept=".txt,.doc,.docx">
+      </div>
+      <div class="file-ok" id="fileOk"></div>
+      <div class="row">
+        <div class="field"><label class="lbl">Niveau de résumé</label>
+          <select id="level2">
+            <option value="concis">Très concis</option>
+            <option value="equilibre" selected="">Équilibré</option>
+            <option value="detaille">Détaillé</option>
+          </select></div>
+        <div class="field"><label class="lbl">Langue de l'audio</label>
+          <select id="lang2">
+            <option value="fr-FR" selected="">Français</option>
+            <option value="en-US">English</option>
+            <option value="ar">العربية</option>
+            <option value="es-ES">Español</option>
+          </select></div>
+      </div>
+      <button class="btn" id="btn2">
+        <div class="spinner" id="sp2"></div>
+        <span id="btn2txt">✦ Analyser et générer l'audio</span>
+      </button>
+      <div class="error" id="err2"></div>
+      <div class="res-box" id="resBox2">
+        <div class="res-header">
+          <span class="res-tag">◈ Résumé généré</span>
+          <button class="copy-btn">Copier</button>
+        </div>
+        <div class="res-text" id="resTxt2"></div>
+      </div>
+      <div class="audio-sec" id="audioSec2">
+        <div class="audio-lbl">🎧 Lecture audio</div>
+        <div class="audio-player">
+          <button class="play-btn" id="playBtn2">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1.5l10 6.5-10 6.5V1.5z" fill="white"></path></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-name">Résumé fichier – ALALKO</div>
+            <div class="track"><div class="fill" id="fill2"></div></div>
+            <div class="audio-time" id="time2">0:00 / 0:00</div>
+          </div>
+          <button class="dl-btn">⬇ Télécharger</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feats">
+  <div class="feat"><div class="feat-icon" style="background:rgba(99,102,241,0.12)">🧠</div><div class="feat-title">Résumé intelligent</div><div class="feat-desc">ALALKO identifie les concepts clés et points essentiels de ton cours grâce à l'IA.</div></div>
+  <div class="feat"><div class="feat-icon" style="background:rgba(244,63,94,0.12)">🎧</div><div class="feat-title">Audio instantané</div><div class="feat-desc">Ton résumé est lu à voix haute. Révise en écoutant, même les mains occupées.</div></div>
+  <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,0.12)">📥</div><div class="feat-title">Téléchargement libre</div><div class="feat-desc">Exporte ton résumé en un clic pour l'utiliser hors ligne, partout et à tout moment.</div></div>
+</div>
+
+<footer>
+  <span style="color:#6366f1;font-weight:700">ALALKO</span> · Intelligence académique · Conçu pour l'étudiant ambitieux<br>
+  <span style="opacity:0.3;margin-top:4px;display:block">Powered by Anthropic Claude · Web Speech API</span>
+</footer>
+
+
+
+
+</body></html>
+------MultipartBoundary--sfpeUWZV29oVAqZQuAg9ErWXHW3qBqHt9A1EeUJZ6B----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap
+
+@charset "utf-8";
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9G78HEZnMg.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm25L9G78HEZnMg.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9G78HEZnMg.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm25L9G78HEZnMg.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Syne; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+------MultipartBoundary--sfpeUWZV29oVAqZQuAg9ErWXHW3qBqHt9A1EeUJZ6B----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-aed0db34-2396-4232-8c68-6d8de73c94ee@mhtml.blink
+
+@charset "utf-8";
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+body { background: rgb(8, 8, 15); color: rgb(240, 240, 248); font-family: "DM Sans", sans-serif; min-height: 100vh; }
+
+@keyframes shimmer { 
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeUp { 
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(100px); }
+
+.orb1 { width: 500px; height: 500px; background: rgba(99, 102, 241, 0.12); top: -150px; left: -100px; }
+
+.orb2 { width: 400px; height: 400px; background: rgba(244, 63, 94, 0.09); bottom: -100px; right: -80px; }
+
+header { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+.logo { font-family: Syne, sans-serif; font-weight: 800; font-size: 1.7rem; background: linear-gradient(135deg, rgb(129, 140, 248), rgb(244, 114, 182)) text; -webkit-text-fill-color: transparent; }
+
+.logo-sub { font-size: 0.68rem; color: rgb(68, 68, 68); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+
+.header-right { font-size: 0.72rem; color: rgb(51, 51, 51); text-align: right; line-height: 1.6; }
+
+.hero { position: relative; z-index: 5; text-align: center; padding: 55px 20px 35px; }
+
+.badge { display: inline-block; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 100px; padding: 5px 18px; font-size: 0.7rem; color: rgb(129, 140, 248); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
+
+h1 { font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 14px; }
+
+.grad { background: linear-gradient(90deg, rgb(129, 140, 248), rgb(244, 114, 182), rgb(251, 146, 60)) 0% 0% / 200% text; -webkit-text-fill-color: transparent; animation: 3s linear 0s infinite normal none running shimmer; }
+
+.hero-sub { font-size: 0.92rem; color: rgb(85, 85, 85); max-width: 440px; margin: 0px auto; line-height: 1.7; font-weight: 300; }
+
+.app-wrap { position: relative; z-index: 5; max-width: 780px; margin: 0px auto 50px; padding: 0px 18px; }
+
+.card { background: rgb(17, 17, 24); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 22px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.5) 0px 40px 100px; }
+
+.tabs { display: flex; background: rgb(13, 13, 20); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+.tab { flex: 1 1 0%; padding: 15px; text-align: center; font-family: Syne, sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; background: none; border-top: none; border-right: none; border-left: none; border-image: initial; color: rgb(68, 68, 68); border-bottom: 2px solid transparent; transition: 0.2s; }
+
+.tab.active { color: rgb(240, 240, 248); border-bottom: 2px solid rgb(129, 140, 248); }
+
+.tab:hover:not(.active) { color: rgb(136, 136, 136); }
+
+.panel { display: none; padding: 28px; }
+
+.panel.active { display: block; }
+
+.lbl { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(68, 68, 68); margin-bottom: 8px; }
+
+textarea, select { width: 100%; background: rgb(13, 13, 20); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px; color: rgb(240, 240, 248); font-family: "DM Sans", sans-serif; font-size: 0.9rem; padding: 13px; outline: none; transition: border-color 0.2s; }
+
+textarea { resize: vertical; min-height: 165px; line-height: 1.65; }
+
+textarea:focus, select:focus { border-color: rgba(99, 102, 241, 0.45); }
+
+select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M5 6L0 0h10z' fill='%23555'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+.row { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+
+.field { flex: 1 1 0%; min-width: 140px; }
+
+.btn { margin-top: 20px; width: 100%; padding: 16px; background: linear-gradient(135deg, rgb(99, 102, 241), rgb(139, 92, 246)); border: none; border-radius: 12px; color: rgb(255, 255, 255); font-family: Syne, sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: rgba(99, 102, 241, 0.3) 0px 8px 24px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: rgba(99, 102, 241, 0.5) 0px 14px 36px; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.spinner { width: 16px; height: 16px; border-width: 2px; border-style: solid; border-color: rgb(255, 255, 255) rgba(255, 255, 255, 0.25) rgba(255, 255, 255, 0.25); border-image: initial; border-radius: 50%; animation: 0.7s linear 0s infinite normal none running spin; display: none; }
+
+.error { margin-top: 12px; padding: 11px 14px; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.2); border-radius: 10px; font-size: 0.82rem; color: rgb(244, 114, 182); display: none; }
+
+.res-box { margin-top: 18px; background: rgb(13, 13, 20); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; overflow: hidden; animation: 0.35s ease 0s 1 normal none running fadeUp; display: none; }
+
+.res-header { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: rgba(99, 102, 241, 0.07); }
+
+.res-tag { font-family: Syne, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(129, 140, 248); }
+
+.copy-btn { background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.28); border-radius: 7px; color: rgb(129, 140, 248); padding: 4px 12px; font-size: 0.72rem; font-family: Syne, sans-serif; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+
+.copy-btn:hover { background: rgba(99, 102, 241, 0.3); }
+
+.res-text { padding: 16px; font-size: 0.86rem; line-height: 1.8; color: rgb(204, 204, 204); white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+
+.audio-sec { margin-top: 16px; animation: 0.35s ease 0s 1 normal none running fadeUp; display: none; }
+
+.audio-lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(68, 68, 68); margin-bottom: 8px; }
+
+.audio-player { background: rgb(13, 13, 20); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 15px 18px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+
+.play-btn { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, rgb(99, 102, 241), rgb(244, 114, 182)); border: none; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-shadow: rgba(99, 102, 241, 0.4) 0px 4px 16px; transition: transform 0.15s; }
+
+.play-btn:hover { transform: scale(1.08); }
+
+.audio-info { flex: 1 1 0%; min-width: 160px; }
+
+.audio-name { font-family: Syne, sans-serif; font-weight: 600; font-size: 0.82rem; margin-bottom: 7px; }
+
+.track { height: 3px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; cursor: pointer; }
+
+.fill { height: 100%; width: 0%; background: linear-gradient(90deg, rgb(99, 102, 241), rgb(244, 114, 182)); border-radius: 3px; transition: width 0.15s; }
+
+.audio-time { font-size: 0.7rem; color: rgb(68, 68, 68); margin-top: 4px; }
+
+.dl-btn { background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.22); border-radius: 9px; color: rgb(52, 211, 153); padding: 7px 13px; font-size: 0.73rem; font-family: Syne, sans-serif; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+
+.dl-btn:hover { background: rgba(52, 211, 153, 0.22); }
+
+.upload-zone { border: 2px dashed rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 44px 20px; text-align: center; cursor: pointer; background: rgba(99, 102, 241, 0.02); transition: 0.2s; }
+
+.upload-zone:hover { border-color: rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.05); }
+
+.upload-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+.upload-hint { color: rgb(85, 85, 85); font-size: 0.86rem; line-height: 1.6; }
+
+.file-ok { margin-top: 12px; padding: 10px 14px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 10px; font-size: 0.8rem; color: rgb(52, 211, 153); display: none; }
+
+.feats { position: relative; z-index: 5; max-width: 780px; margin: 0px auto 60px; padding: 0px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.feat { background: rgb(17, 17, 24); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; padding: 22px 18px; transition: transform 0.2s, border-color 0.2s; }
+
+.feat:hover { transform: translateY(-4px); border-color: rgba(99, 102, 241, 0.25); }
+
+.feat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 12px; }
+
+.feat-title { font-family: Syne, sans-serif; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; }
+
+.feat-desc { font-size: 0.77rem; color: rgb(85, 85, 85); line-height: 1.6; }
+
+footer { position: relative; z-index: 5; text-align: center; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.72rem; color: rgb(51, 51, 51); }
+
+@media (max-width: 600px) {
+  header { padding: 16px 18px; }
+  .panel { padding: 20px 16px; }
+  .feats { grid-template-columns: 1fr; }
+  .row { flex-direction: column; }
+}
+------MultipartBoundary--sfpeUWZV29oVAqZQuAg9ErWXHW3qBqHt9A1EeUJZ6B------
