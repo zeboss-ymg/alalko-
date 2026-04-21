@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ALALKO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#08080f;color:#f0f0f8;font-family:'DM Sans',sans-serif;min-height:100vh;}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);}
+.orb1{width:500px;height:500px;background:rgba(99,102,241,0.12);top:-150px;left:-100px;}
+.orb2{width:400px;height:400px;background:rgba(244,63,94,0.09);bottom:-100px;right:-80px;}
+
+header{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.7rem;background:linear-gradient(135deg,#818cf8,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-sub{font-size:0.68rem;color:#444;letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;}
+.header-right{font-size:0.72rem;color:#333;text-align:right;line-height:1.6;}
+
+.hero{position:relative;z-index:5;text-align:center;padding:55px 20px 35px;}
+.badge{display:inline-block;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);border-radius:100px;padding:5px 18px;font-size:0.7rem;color:#818cf8;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08;letter-spacing:-0.03em;margin-bottom:14px;}
+.grad{background:linear-gradient(90deg,#818cf8,#f472b6,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:shimmer 3s infinite linear;}
+.hero-sub{font-size:0.92rem;color:#555;max-width:440px;margin:0 auto;line-height:1.7;font-weight:300;}
+
+.app-wrap{position:relative;z-index:5;max-width:780px;margin:0 auto 50px;padding:0 18px;}
+.card{background:#111118;border:1px solid rgba(255,255,255,0.06);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.5);}
+
+.tabs{display:flex;background:#0d0d14;border-bottom:1px solid rgba(255,255,255,0.06);}
+.tab{flex:1;padding:15px;text-align:center;font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;background:none;border:none;color:#444;border-bottom:2px solid transparent;transition:all 0.2s;}
+.tab.active{color:#f0f0f8;border-bottom:2px solid #818cf8;}
+.tab:hover:not(.active){color:#888;}
+
+.panel{display:none;padding:28px;}
+.panel.active{display:block;}
+
+.lbl{display:block;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#444;margin-bottom:8px;}
+textarea,select{width:100%;background:#0d0d14;border:1px solid rgba(255,255,255,0.07);border-radius:12px;color:#f0f0f8;font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:13px;outline:none;transition:border-color 0.2s;}
+textarea{resize:vertical;min-height:165px;line-height:1.65;}
+textarea:focus,select:focus{border-color:rgba(99,102,241,0.45);}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M5 6L0 0h10z' fill='%23555'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+
+.row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+.field{flex:1;min-width:140px;}
+
+.btn{margin-top:20px;width:100%;padding:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 8px 24px rgba(99,102,241,0.3);display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 36px rgba(99,102,241,0.5);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.25);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+
+.error{margin-top:12px;padding:11px 14px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.2);border-radius:10px;font-size:0.82rem;color:#f472b6;display:none;}
+
+.res-box{margin-top:18px;background:#0d0d14;border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;animation:fadeUp 0.35s ease;display:none;}
+.res-header{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(99,102,241,0.07);}
+.res-tag{font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#818cf8;}
+.copy-btn{background:rgba(99,102,241,0.18);border:1px solid rgba(99,102,241,0.28);border-radius:7px;color:#818cf8;padding:4px 12px;font-size:0.72rem;font-family:'Syne',sans-serif;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.copy-btn:hover{background:rgba(99,102,241,0.3);}
+.res-text{padding:16px;font-size:0.86rem;line-height:1.8;color:#ccc;white-space:pre-wrap;max-height:260px;overflow-y:auto;}
+
+.audio-sec{margin-top:16px;animation:fadeUp 0.35s ease;display:none;}
+.audio-lbl{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#444;margin-bottom:8px;}
+.audio-player{background:#0d0d14;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:15px 18px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;}
+.play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#f472b6);border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(99,102,241,0.4);transition:transform 0.15s;}
+.play-btn:hover{transform:scale(1.08);}
+.audio-info{flex:1;min-width:160px;}
+.audio-name{font-family:'Syne',sans-serif;font-weight:600;font-size:0.82rem;margin-bottom:7px;}
+.track{height:3px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;cursor:pointer;}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#f472b6);border-radius:3px;transition:width 0.15s;}
+.audio-time{font-size:0.7rem;color:#444;margin-top:4px;}
+.dl-btn{background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.22);border-radius:9px;color:#34d399;padding:7px 13px;font-size:0.73rem;font-family:'Syne',sans-serif;font-weight:600;cursor:pointer;transition:background 0.2s;white-space:nowrap;}
+.dl-btn:hover{background:rgba(52,211,153,0.22);}
+
+.upload-zone{border:2px dashed rgba(255,255,255,0.08);border-radius:14px;padding:44px 20px;text-align:center;cursor:pointer;background:rgba(99,102,241,0.02);transition:all 0.2s;}
+.upload-zone:hover{border-color:rgba(99,102,241,0.4);background:rgba(99,102,241,0.05);}
+.upload-icon{font-size:2.2rem;margin-bottom:10px;}
+.upload-hint{color:#555;font-size:0.86rem;line-height:1.6;}
+.file-ok{margin-top:12px;padding:10px 14px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);border-radius:10px;font-size:0.8rem;color:#34d399;display:none;}
+
+.feats{position:relative;z-index:5;max-width:780px;margin:0 auto 60px;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.feat{background:#111118;border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:22px 18px;transition:transform 0.2s,border-color 0.2s;}
+.feat:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.25);}
+.feat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px;}
+.feat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.86rem;margin-bottom:6px;}
+.feat-desc{font-size:0.77rem;color:#555;line-height:1.6;}
+
+footer{position:relative;z-index:5;text-align:center;padding:24px;border-top:1px solid rgba(255,255,255,0.05);font-size:0.72rem;color:#333;}
+
+@media(max-width:600px){
+  header{padding:16px 18px;}
+  .panel{padding:20px 16px;}
+  .feats{grid-template-columns:1fr;}
+  .row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+  <div>
+    <div class="logo">ALALKO</div>
+    <div class="logo-sub">Assistant Académique IA</div>
+  </div>
+  <div class="header-right">✦ Résumé IA<br/>✦ Audio instantané</div>
+</header>
+
+<section class="hero">
+  <div class="badge">✦ Votre assistant académique intelligent</div>
+  <h1>Transforme tes cours<br/><span class="grad">en savoir audible.</span></h1>
+  <p class="hero-sub">Colle ton cours, ALALKO le résume et génère un audio que tu écoutes partout.</p>
+</section>
+
+<div class="app-wrap">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('text',this)">📝 Coller du texte</button>
+      <button class="tab" onclick="switchTab('file',this)">📄 Importer un fichier</button>
+    </div>
+
+    <!-- TEXTE -->
+    <div class="panel active" id="panel-text">
+      <label class="lbl">Contenu du cours</label>
+      <textarea id="courseText" placeholder="Colle ici le texte de ton cours, tes notes de cours…"></textarea>
+      <div class="row">
+        <div class="field"><label class="lbl">Niveau de résumé</label>
+          <select id="level">
+            <option value="concis">Très concis (points clés)</option>
+            <option value="equilibre" selected>Équilibré (standard)</option>
+            <option value="detaille">Détaillé (tout couvrir)</option>
+          </select></div>
+        <div class="field"><label class="lbl">Langue de l'audio</label>
+          <select id="lang">
+            <option value="fr-FR" selected>Français</option>
+            <option value="en-US">English</option>
+            <option value="ar">العربية</option>
+            <option value="es-ES">Español</option>
+          </select></div>
+        <div class="field"><label class="lbl">Vitesse de lecture</label>
+          <select id="speed">
+            <option value="0.8">Lente ×0.8</option>
+            <option value="1" selected>Normale ×1</option>
+            <option value="1.25">Rapide ×1.25</option>
+            <option value="1.5">Très rapide ×1.5</option>
+          </select></div>
+      </div>
+      <button class="btn" id="btn1" onclick="generate()">
+        <div class="spinner" id="sp1"></div>
+        <span id="btn1txt">✦ Générer le résumé et l'audio</span>
+      </button>
+      <div class="error" id="err1"></div>
+      <div class="res-box" id="resBox1">
+        <div class="res-header">
+          <span class="res-tag">◈ Résumé généré</span>
+          <button class="copy-btn" onclick="copy('resTxt1',this)">Copier</button>
+        </div>
+        <div class="res-text" id="resTxt1"></div>
+      </div>
+      <div class="audio-sec" id="audioSec1">
+        <div class="audio-lbl">🎧 Lecture audio</div>
+        <div class="audio-player">
+          <button class="play-btn" id="playBtn1" onclick="togglePlay(1)">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1.5l10 6.5-10 6.5V1.5z" fill="white"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-name">Résumé – ALALKO</div>
+            <div class="track"><div class="fill" id="fill1"></div></div>
+            <div class="audio-time" id="time1">0:00 / 0:00</div>
+          </div>
+          <button class="dl-btn" onclick="dlTxt(1)">⬇ Télécharger</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHIER -->
+    <div class="panel" id="panel-file">
+      <label class="lbl">Importe ton support de cours</label>
+      <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileIn').click()"
+           ondragover="event.preventDefault();this.style.borderColor='rgba(99,102,241,0.5)'"
+           ondragleave="this.style.borderColor='rgba(255,255,255,0.08)'"
+           ondrop="handleDrop(event)">
+        <div class="upload-icon">📂</div>
+        <div class="upload-hint"><strong style="color:#aaa">Clique pour choisir un fichier</strong><br/>ou glisse-dépose ici<br/><span style="font-size:0.72rem;opacity:0.5">TXT · DOC (PDF : copie-colle le texte dans l'onglet Texte)</span></div>
+        <input type="file" id="fileIn" style="display:none" accept=".txt,.doc,.docx" onchange="loadFile(event)"/>
+      </div>
+      <div class="file-ok" id="fileOk"></div>
+      <div class="row">
+        <div class="field"><label class="lbl">Niveau de résumé</label>
+          <select id="level2">
+            <option value="concis">Très concis</option>
+            <option value="equilibre" selected>Équilibré</option>
+            <option value="detaille">Détaillé</option>
+          </select></div>
+        <div class="field"><label class="lbl">Langue de l'audio</label>
+          <select id="lang2">
+            <option value="fr-FR" selected>Français</option>
+            <option value="en-US">English</option>
+            <option value="ar">العربية</option>
+            <option value="es-ES">Español</option>
+          </select></div>
+      </div>
+      <button class="btn" id="btn2" onclick="generateFile()">
+        <div class="spinner" id="sp2"></div>
+        <span id="btn2txt">✦ Analyser et générer l'audio</span>
+      </button>
+      <div class="error" id="err2"></div>
+      <div class="res-box" id="resBox2">
+        <div class="res-header">
+          <span class="res-tag">◈ Résumé généré</span>
+          <button class="copy-btn" onclick="copy('resTxt2',this)">Copier</button>
+        </div>
+        <div class="res-text" id="resTxt2"></div>
+      </div>
+      <div class="audio-sec" id="audioSec2">
+        <div class="audio-lbl">🎧 Lecture audio</div>
+        <div class="audio-player">
+          <button class="play-btn" id="playBtn2" onclick="togglePlay(2)">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1.5l10 6.5-10 6.5V1.5z" fill="white"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-name">Résumé fichier – ALALKO</div>
+            <div class="track"><div class="fill" id="fill2"></div></div>
+            <div class="audio-time" id="time2">0:00 / 0:00</div>
+          </div>
+          <button class="dl-btn" onclick="dlTxt(2)">⬇ Télécharger</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feats">
+  <div class="feat"><div class="feat-icon" style="background:rgba(99,102,241,0.12)">🧠</div><div class="feat-title">Résumé intelligent</div><div class="feat-desc">ALALKO identifie les concepts clés et points essentiels de ton cours grâce à l'IA.</div></div>
+  <div class="feat"><div class="feat-icon" style="background:rgba(244,63,94,0.12)">🎧</div><div class="feat-title">Audio instantané</div><div class="feat-desc">Ton résumé est lu à voix haute. Révise en écoutant, même les mains occupées.</div></div>
+  <div class="feat"><div class="feat-icon" style="background:rgba(52,211,153,0.12)">📥</div><div class="feat-title">Téléchargement libre</div><div class="feat-desc">Exporte ton résumé en un clic pour l'utiliser hors ligne, partout et à tout moment.</div></div>
+</div>
+
+<footer>
+  <span style="color:#6366f1;font-weight:700">ALALKO</span> · Intelligence académique · Conçu pour l'étudiant ambitieux<br/>
+  <span style="opacity:0.3;margin-top:4px;display:block">Powered by Anthropic Claude · Web Speech API</span>
+</footer>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────
+const state = {
+  1:{text:'',playing:false,paused:false,elapsed:0,dur:0,timer:null,pauseAt:0},
+  2:{text:'',playing:false,paused:false,elapsed:0,dur:0,timer:null,pauseAt:0}
+};
+let uploadedText='';
+
+// ─── TABS ─────────────────────────────────────────────────────────
+function switchTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+// ─── API CALL ─────────────────────────────────────────────────────
+async function callClaude(text,level){
+  const lm={concis:'très concis, 4 à 6 points clés en bullet points',equilibre:'équilibré avec titres et points essentiels',detaille:'détaillé couvrant tous les concepts importants'};
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+      messages:[{role:'user',content:`Tu es un assistant pédagogique expert. Résume ce cours de manière ${lm[level]}.\nStyle fluide, clair, en français, adapté à la lecture à voix haute. Sans markdown excessif.\n\nCours :\n${text.substring(0,6000)}`}]})
+  });
+  const data=await res.json();
+  if(!res.ok) throw new Error(data.error?.message||'Erreur API');
+  return data.content[0].text;
+}
+
+// ─── GENERATE (texte) ─────────────────────────────────────────────
+async function generate(){
+  const text=document.getElementById('courseText').value.trim();
+  if(!text||text.length<30){showErr('err1','⚠ Colle d\'abord le texte de ton cours (minimum 30 caractères).');return;}
+  hideErr('err1'); setLoading(1,true); cancelSpeech(1);
+  hide('resBox1'); hide('audioSec1');
+  try{
+    const summary=await callClaude(text,document.getElementById('level').value);
+    state[1].text=summary;
+    state[1].dur=(summary.length/15)/parseFloat(document.getElementById('speed').value);
+    document.getElementById('resTxt1').textContent=summary;
+    show('resBox1'); show('audioSec1');
+    setFill(1,0); setTime(1,0,state[1].dur);
+  }catch(e){showErr('err1','❌ '+e.message);}
+  setLoading(1,false);
+}
+
+// ─── GENERATE (fichier) ───────────────────────────────────────────
+async function generateFile(){
+  if(!uploadedText){showErr('err2','⚠ Importe d\'abord un fichier.');return;}
+  hideErr('err2'); setLoading(2,true); cancelSpeech(2);
+  hide('resBox2'); hide('audioSec2');
+  try{
+    const summary=await callClaude(uploadedText,document.getElementById('level2').value);
+    state[2].text=summary;
+    state[2].dur=(summary.length/15);
+    document.getElementById('resTxt2').textContent=summary;
+    show('resBox2'); show('audioSec2');
+    setFill(2,0); setTime(2,0,state[2].dur);
+  }catch(e){showErr('err2','❌ '+e.message);}
+  setLoading(2,false);
+}
+
+// ─── AUDIO ────────────────────────────────────────────────────────
+function togglePlay(n){
+  const s=state[n];
+  if(!s.text) return;
+  if(s.playing){
+    window.speechSynthesis.pause();
+    clearInterval(s.timer);
+    s.pauseAt=s.elapsed;
+    s.playing=false; s.paused=true;
+    setPlayIcon(n,false);
+  } else if(s.paused && window.speechSynthesis.paused){
+    window.speechSynthesis.resume();
+    const startT=Date.now()-s.pauseAt*1000;
+    s.timer=setInterval(()=>tick(n,startT),200);
+    s.playing=true; s.paused=false;
+    setPlayIcon(n,true);
+  } else {
+    s.pauseAt=0; s.elapsed=0;
+    startSpeak(n);
+  }
+}
+
+function startSpeak(n){
+  const s=state[n];
+  if(!window.speechSynthesis){showErr('err'+n,'⚠ Navigateur incompatible avec la synthèse vocale.');return;}
+  window.speechSynthesis.cancel();
+  const lang=n===1?document.getElementById('lang').value:document.getElementById('lang2').value;
+  const spd=n===1?parseFloat(document.getElementById('speed').value):1;
+  const utt=new SpeechSynthesisUtterance(s.text);
+  utt.lang=lang; utt.rate=spd; utt.pitch=1;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang.startsWith(lang.split('-')[0]));
+  if(v) utt.voice=v;
+  const startT=Date.now();
+  utt.onend=()=>{
+    clearInterval(s.timer);
+    s.playing=false; s.paused=false;
+    setFill(n,100); setTime(n,s.dur,s.dur);
+    setPlayIcon(n,false);
+  };
+  window.speechSynthesis.speak(utt);
+  s.timer=setInterval(()=>tick(n,startT),200);
+  s.playing=true; s.paused=false;
+  setPlayIcon(n,true);
+}
+
+function tick(n,startT){
+  const s=state[n];
+  const el=(Date.now()-startT)/1000;
+  s.elapsed=el;
+  const frac=Math.min(el/s.dur,1);
+  setFill(n,frac*100);
+  setTime(n,el,s.dur);
+}
+
+function cancelSpeech(n){
+  clearInterval(state[n].timer);
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  state[n].playing=false; state[n].paused=false; state[n].elapsed=0;
+  setPlayIcon(n,false); setFill(n,0);
+}
+
+function setPlayIcon(n,playing){
+  document.getElementById('playBtn'+n).innerHTML=playing
+    ?'<svg width="12" height="14" viewBox="0 0 12 14" fill="none"><rect x="1" y="1" width="3.5" height="12" fill="white" rx="1"/><rect x="7.5" y="1" width="3.5" height="12" fill="white" rx="1"/></svg>'
+    :'<svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1.5l10 6.5-10 6.5V1.5z" fill="white"/></svg>';
+}
+
+function setFill(n,pct){document.getElementById('fill'+n).style.width=pct+'%';}
+function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;}
+function setTime(n,el,dur){document.getElementById('time'+n).textContent=fmt(el)+' / '+fmt(dur);}
+
+// ─── DOWNLOAD ─────────────────────────────────────────────────────
+function dlTxt(n){
+  const t=state[n].text; if(!t) return;
+  const b=new Blob([t],{type:'text/plain'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download='ALALKO_resume.txt'; a.click();
+  URL.revokeObjectURL(u);
+}
+
+// ─── COPY ─────────────────────────────────────────────────────────
+function copy(id,btn){
+  const t=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(t).then(()=>{btn.textContent='✓ Copié !';setTimeout(()=>btn.textContent='Copier',2000);});
+}
+
+// ─── FILE UPLOAD ──────────────────────────────────────────────────
+function loadFile(e){
+  const f=e.target.files[0]; if(!f) return;
+  readF(f);
+}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('dropZone').style.borderColor='rgba(255,255,255,0.08)';
+  readF(e.dataTransfer.files[0]);
+}
+function readF(f){
+  const r=new FileReader();
+  r.onload=ev=>{
+    uploadedText=ev.target.result;
+    const ok=document.getElementById('fileOk');
+    ok.textContent='✓ '+f.name+' — '+uploadedText.split(/\s+/).length+' mots chargés';
+    ok.style.display='block';
+  };
+  r.readAsText(f);
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────
+function show(id){document.getElementById(id).style.display='block';}
+function hide(id){document.getElementById(id).style.display='none';}
+function showErr(id,msg){const e=document.getElementById(id);e.textContent=msg;e.style.display='block';}
+function hideErr(id){document.getElementById(id).style.display='none';}
+function setLoading(n,on){
+  const btn=document.getElementById('btn'+n);
+  const sp=document.getElementById('sp'+n);
+  const txt=document.getElementById('btn'+n+'txt');
+  btn.disabled=on;
+  sp.style.display=on?'inline-block':'none';
+  txt.textContent=on?'Analyse en cours…':(n===1?'✦ Générer le résumé et l\'audio':'✦ Analyser et générer l\'audio');
+}
+
+// Précharger les voix
+if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
